@@ -1,0 +1,26 @@
+{
+"type": "FeatureCollection",
+"name": "omoide_memo",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "fid": 1.0, "IID": 1, "メモ_mem": "日本橋。思い立ったが吉日。ここから歩き始めた", "メモ_url": "https://maps.app.goo.gl/yfPUZzK9aD2N9XCbA", "日付": "2015.1.24" }, "geometry": { "type": "Point", "coordinates": [ 139.774413616079954, 35.683708526681713 ] } },
+{ "type": "Feature", "properties": { "fid": 2.0, "IID": 2, "メモ_mem": "高輪大木戸。江戸の南の出入り口", "メモ_url": "https://maps.app.goo.gl/GZZMSTahxpMTLBHi6", "日付": "2015.1.24" }, "geometry": { "type": "Point", "coordinates": [ 139.740615608158578, 35.639515494598079 ] } },
+{ "type": "Feature", "properties": { "fid": 3.0, "IID": 3, "メモ_mem": "品川宿。北品川駅がなぜ北品川かわかる", "メモ_url": "https://maps.app.goo.gl/WWixwDvaUeiuGNFg9", "日付": "2015.1.24" }, "geometry": { "type": "Point", "coordinates": [ 139.740258372231466, 35.621803688234415 ] } },
+{ "type": "Feature", "properties": { "fid": 4.0, "IID": 4, "メモ_mem": "多摩川。六郷橋で最初の県境を越える", "メモ_url": "https://maps.app.goo.gl/rhByYaRnxSzJLRN69", "日付": "2015.1.25" }, "geometry": { "type": "Point", "coordinates": [ 139.70892240748455, 35.539212113698731 ] } },
+{ "type": "Feature", "properties": { "fid": 5.0, "IID": 5, "メモ_mem": "生麦事件が発生したあたり", "メモ_url": "https://maps.app.goo.gl/PoCgSZrcnS4HAfN47", "日付": "2015.1.25" }, "geometry": { "type": "Point", "coordinates": [ 139.67167203879535, 35.494385201795382 ] } },
+{ "type": "Feature", "properties": { "fid": 6.0, "IID": 6, "メモ_mem": "権太坂。箱根駅伝でよく聞くが、そちらは新しく作られた方。こっちは旧道", "メモ_url": "https://maps.app.goo.gl/ouhhs7n9nyciTWGh8", "日付": "2015.2.7" }, "geometry": { "type": "Point", "coordinates": [ 139.577759012186675, 35.445603877188979 ] } },
+{ "type": "Feature", "properties": { "fid": 7.0, "IID": 7, "メモ_mem": "遊行寺。時宗の総本山。もうすぐ藤沢", "メモ_url": "https://maps.app.goo.gl/T5wx9DWEk9mLSy8z8", "日付": "2015.2.15" }, "geometry": { "type": "Point", "coordinates": [ 139.488301799675867, 35.346942934056095 ] } },
+{ "type": "Feature", "properties": { "fid": 8.0, "IID": 8, "メモ_mem": "旧相模川橋脚。鎌倉時代の相模川の橋脚。いまの相模川とは違う場所。関東大震災の液状化で地表に現れたらしい", "メモ_url": "https://maps.app.goo.gl/bVK9qkMDGvievChf9", "日付": "2015.2.15" }, "geometry": { "type": "Point", "coordinates": [ 139.384308629353058, 35.332673785867243 ] } },
+{ "type": "Feature", "properties": { "fid": 9.0, "IID": 9, "メモ_mem": "大磯付近。松並木が続く", "メモ_url": "https://maps.app.goo.gl/bVK9qkMDGvievChf9", "日付": "2015.2.21" }, "geometry": { "type": "Point", "coordinates": [ 139.305064968164032, 35.307577104109207 ] } },
+{ "type": "Feature", "properties": { "fid": 10.0, "IID": 10, "メモ_mem": "小田原城。ちょっと立ち寄り。ここから箱根の山へ", "メモ_url": "https://maps.app.goo.gl/qyx19ritmgnWFkqi8", "日付": "2015.2.21" }, "geometry": { "type": "Point", "coordinates": [ 139.155412760742735, 35.250455287923174 ] } },
+{ "type": "Feature", "properties": { "fid": 11.0, "IID": 11, "メモ_mem": "箱根湯本。国道1号から離れ、旧道の温泉街へ", "メモ_url": "https://maps.app.goo.gl/ifaQcA9V9ivwG2Lu8", "日付": "2015.3.25" }, "geometry": { "type": "Point", "coordinates": [ 139.108867953058763, 35.233804390575855 ] } },
+{ "type": "Feature", "properties": { "fid": 12.0, "IID": 12, "メモ_mem": "箱根山中。温泉街を過ぎ、徐々に傾斜が増してくる", "メモ_url": "https://maps.app.goo.gl/MaBk84xMKjzpDomn8", "日付": "2015.3.25" }, "geometry": { "type": "Point", "coordinates": [ 139.073280785206407, 35.219542767290704 ] } },
+{ "type": "Feature", "properties": { "fid": 13.0, "IID": 13, "メモ_mem": "箱根山中。たまに県道に出ながら林道を進", "メモ_url": "https://maps.app.goo.gl/dGXXyopwBzQ21UkA7", "日付": "2015.3.25" }, "geometry": { "type": "Point", "coordinates": [ 139.06094112912433, 35.209882678214207 ] } },
+{ "type": "Feature", "properties": { "fid": 14.0, "IID": 14, "メモ_mem": "箱根山中。甘酒茶屋で一服", "メモ_url": "https://maps.app.goo.gl/HJd8Cxj7Nh8x1p6r9", "日付": "2015.3.25" }, "geometry": { "type": "Point", "coordinates": [ 139.048875668676686, 35.202137454806689 ] } },
+{ "type": "Feature", "properties": { "fid": 15.0, "IID": 15, "メモ_mem": "元箱根港。芦ノ湖畔に出る", "メモ_url": "https://maps.app.goo.gl/eWjrvfX2ffsp7Dw69", "日付": "2015.3.25" }, "geometry": { "type": "Point", "coordinates": [ 139.030921969291001, 35.200934696969519 ] } },
+{ "type": "Feature", "properties": { "fid": 16.0, "IID": 16, "メモ_mem": "箱根宿の杉並木", "メモ_url": "https://maps.app.goo.gl/5ZmZoMADy1e8or4c9", "日付": "2015.3.26" }, "geometry": { "type": "Point", "coordinates": [ 139.029984218997043, 35.199205559065604 ] } },
+{ "type": "Feature", "properties": { "fid": 17.0, "IID": 17, "メモ_mem": "箱根の関所。入り鉄砲に出女を思い出す", "メモ_url": "https://maps.app.goo.gl/HdToyMB1TGooabL5A", "日付": "2015.3.26" }, "geometry": { "type": "Point", "coordinates": [ 139.026745347944939, 35.193710777242849 ] } },
+{ "type": "Feature", "properties": { "fid": 18.0, "IID": 18, "メモ_mem": "箱根駅伝往路ゴール地点。ここまで走ってくるのは信じられませんねえ", "メモ_url": "https://maps.app.goo.gl/6FsynfxW99tjYJfF7", "日付": "2015.3.26" }, "geometry": { "type": "Point", "coordinates": [ 139.024654776341578, 35.189290159760731 ] } },
+{ "type": "Feature", "properties": { "fid": 19.0, "IID": 19, "メモ_mem": "箱根峠。標高846ｍ。ここから静岡県。精神的にポイントオブノーリターンな場所。軽い気持ちで歩き始めたが、ここまで来たら東海道を踏破するほかない。", "メモ_url": "https://maps.app.goo.gl/4fMiYWWeFDfVmtBv5", "日付": "2015.3.26" }, "geometry": { "type": "Point", "coordinates": [ 139.014220077957702, 35.182106126980671 ] } }
+]
+}

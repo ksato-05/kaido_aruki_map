@@ -1,0 +1,22 @@
+{
+  "osm_counts": {
+    "osm_bus_stop": 6450,
+    "osm_station": 408,
+    "osm_cafe": 2109,
+    "osm_fast_food": 1483,
+    "osm_convenience": 2291,
+    "osm_pharmacy": 228,
+    "osm_supermarket": 726,
+    "osm_toilets": 1401,
+    "osm_yado": 953,
+    "osm_park": 2,
+    "osm_restaurant": 7210
+  },
+  "osm_total": 23261,
+  "buffers": {
+    "300m": 138,
+    "1km": 138
+  },
+  "route_features": 138,
+  "memo_features": 19
+}
