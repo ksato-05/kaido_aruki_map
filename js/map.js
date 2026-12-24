@@ -23,6 +23,9 @@
     '1961～1969年の写真': L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/ort_old10/{z}/{x}/{y}.png',{maxZoom:17,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>'}),
     '色別標高図': L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/relief/{z}/{x}/{y}.png',{maxZoom:15,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>'})
   };
+  if (typeof L.maplibreGL === 'function') {
+    BASEMAPS['れきちず'] = L.maplibreGL({style:'https://rekichizu.jp/api/data/styles/street/style.json', attribution:'<a href="https://rekichizu.jp/" target="_blank" rel="noopener">れきちず</a> / <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>', interactive:false});
+  }
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const map = L.map('map',{preferCanvas:true,scrollWheelZoom:true}).setView([35.2,137.5],7);
@@ -72,9 +75,23 @@
     if(!url || !/^https?:\/\//i.test(url)) return '';
     return `<p><a class="popup-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a></p>`;
   }
+  let photoIndex = {};
   function memoPopup(p){
     const title=p['メモ_mem'] || '思い出メモ';
     return `<div class="popup-title">${esc(title.split('。')[0] || '思い出メモ')}</div><div class="popup-date">歩いた日：${esc(p['日付'] || '日付未登録')}</div><div>${esc(title)}</div>${popupLink(p['メモ_url'],'Google Mapsで場所を見る')}`;
+  }
+  function memoWithPhotos(p){
+    const root=document.createElement('div'); root.innerHTML=memoPopup(p);
+    const id=String(p.fid ?? p.IID ?? '');
+    const paths=photoIndex[id]; if(!Array.isArray(paths)||!paths.length)return root;
+    const gallery=document.createElement('div');gallery.className='memo-gallery';
+    const img=document.createElement('img');img.alt='道中の写真';img.tabIndex=0;img.setAttribute('role','button');gallery.append(img);
+    let i=0;const counter=document.createElement('span');
+    const render=()=>{img.src=new URL(paths[i],APP_BASE_URL).href;counter.textContent=`${i+1} / ${paths.length}`;};
+    const enlarge=()=>{const d=document.createElement('dialog');d.className='memo-photo-dialog';const close=document.createElement('button');close.textContent='閉じる';close.onclick=()=>d.close();const big=document.createElement('img');big.src=img.src;big.alt=img.alt;d.append(close,big);document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal();};
+    img.onclick=enlarge;img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enlarge();}};
+    if(paths.length>1){const nav=document.createElement('div');nav.className='memo-photo-nav';for(const [label,step] of [['前の写真',-1],['次の写真',1]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{i=(i+step+paths.length)%paths.length;render();};nav.append(b);if(step===-1)nav.append(counter);}gallery.append(nav);}
+    root.append(gallery);render();return root;
   }
   function routePopup(p){
     const id=p.IID ?? p.order ?? '';
@@ -87,9 +104,10 @@
       [routeData,memoData]=await Promise.all([loadJSON('tokaido_route.geojson'),loadJSON('omoide_memo.geojson')]);
       const route=L.geoJSON(routeData,{style:()=>({color:'#8b4934',weight:6,opacity:.92,lineCap:'round',lineJoin:'round'}),onEachFeature:(f,l)=>l.bindPopup(routePopup(f.properties||{}))});
       route.addTo(routeGroup);
+      photoIndex = await loadJSON("photo_index.json").catch(e=>{console.warn(e);return {};});
       const memo=L.geoJSON(memoData,{
         pointToLayer:(f,latlng)=>L.marker(latlng,{icon:L.divIcon({className:'',html:'<div class="memo-icon"><span>記</span></div>',iconSize:[23,23],iconAnchor:[11,22]})}),
-        onEachFeature:(f,l)=>l.bindPopup(memoPopup(f.properties||{}))
+        onEachFeature:(f,l)=>l.bindPopup(()=>memoWithPhotos(f.properties||{}),{maxWidth:340})
       }).addTo(memoGroup);
       const b=route.getBounds(); if(b.isValid() && !selectedWalk) map.fitBounds(b.pad(.04));
       $('show-route').checked=true; $('show-memo').checked=true;
@@ -211,7 +229,7 @@
   }
   function bindControls(){
     $('show-route').addEventListener('change',e=>{e.target.checked?routeGroup.addTo(map):map.removeLayer(routeGroup);toast(e.target.checked?'東海道ルート：自作した138区間の街道ラインを表示します。':'東海道ルートを非表示にしました。');});
-    $('show-memo').addEventListener('change',e=>{e.target.checked?memoGroup.addTo(map):map.removeLayer(memoGroup);toast(e.target.checked?'思い出メモ：歩行日とコメントを記録した19地点を表示します。':'思い出メモを非表示にしました。');});
+    $('show-memo').addEventListener('change',e=>{e.target.checked?memoGroup.addTo(map):map.removeLayer(memoGroup);toast(e.target.checked?'思い出メモ：歩行日とコメントを記録した78地点を表示します。':'思い出メモを非表示にしました。');});
     $('buffer-range').addEventListener('change',()=>{updateBuffer();toast($('buffer-range').value==='300m'?'300mバッファ：街道から近い範囲の施設数を使った相対評価です。':'1kmバッファ：街道周辺を広く含む範囲の施設数を使った相対評価です。');});
     $('indicator-select').addEventListener('change',()=>{updateBuffer();toast(`便利指標「${CATEGORY[$('indicator-select').value].label}」に切り替えました。`);});
     $('show-buffer').addEventListener('change',()=>{updateBuffer();toast($('show-buffer').checked?'バッファ指標を表示します。':'バッファ指標を非表示にしました。');});
